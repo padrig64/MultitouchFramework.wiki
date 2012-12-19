@@ -4,6 +4,41 @@ The TouchFramework is not yet ready for use in a real project. The API is still 
 
 Items marked with (v) are already implemented and are part of the framework. Items marked with (~) are partially implemented in the framework. Items marked with (-) are yet to be implemented but will be part of the framework in the future. But this does not mean that they cannot be achieved using this framework.
 
+**General**
+
+ * (~) Very flexible and easy to use: easy to use specifically for any project;
+ * (v) Very easy to extend;
+ * (v) Use of a DSL;
+ * (-) Multi-threaded processing of touch input;
+ * (v) Possible processing of touch input within and outside UI thread(s): to help in keeping a responsive UI.
+
+**Input**
+
+ * (v) Possibility to change the touch input source;
+ * (v) TUIO input source;
+ * (-) Windows Touch input source;
+ * (-) JavaFX touch input source;
+ * (~) Mac OS X trackpad input source (currently only possible via TUIO using [TongSeng](https://github.com/fajran/tongseng)).
+
+**Pre-processing**
+
+ * (-) Low-pass filter to remove high frequencies in touch input changes;
+ * (v) Bounding box filter to remove small changes of touch input without loosing precision;
+ * (v) No-change filter to remove unnecessary touch input events;
+ * (v) Basic support for per-region event handling (simple touchable regions, Swing, etc.);
+ * (-) Advanced support for per-region even handling (dynamic Z-order changes, dynamic touchable regions, JavaFX support, etc.).
+
+** Gesture recognition**
+
+ * () Core gesture recognition (per-region): drag, pinch, spread, tap, etc.
+ ** Drag
+ ** Pinch
+
+POST-PROCESSING
+
+ . Gesture events filtering: inertia, etc.
+
+
 **Input validation**
 
  * (/) Instant validation (for example, on each key stroke);
