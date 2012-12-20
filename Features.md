@@ -43,6 +43,7 @@ Items marked with (v) are already implemented and are part of the framework. Ite
  * (v) Drag/pan gesture recognition on a per-region basis;
  * (v) Pinch/spread/zoom gesture recognition on a per-region basis;
  * (~) Tap gesture recognition on a per-region basis;
+ * (-) Hold/long-press gesture
 
 **Post-processing**
 
