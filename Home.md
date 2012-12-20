@@ -8,7 +8,7 @@ Most of Java frameworks and engines for handling touch input available on the in
  * They miss ready-to-use gesture recognition algorithms: additional effort is needed to build touch-enabled applications;
  * They are not free and/or open-source, or their license is not permissive enough to integrate with other projects and to be used in commercial products.
 
-The TouchFramework is meant to overcome all these issues. The ultimate goal is to be very flexible, and yet very easy and ready to use, to cover the handling of touch inputs from A to Z (including pre-filtering, gesture recognition, post filtering, etc.), and to be available under a permissive license.
+The MultitouchFramework is meant to overcome all these issues. The ultimate goal is to be very flexible, and yet very easy and ready to use, to cover the handling of touch inputs from A to Z (including pre-filtering, gesture recognition, post filtering, etc.), and to be available under a permissive license.
 
 # Description
 
@@ -16,18 +16,18 @@ TODO
 
 # Documentation
 
-* [Getting started](https://github.com/padrig64/TouchFramework/wiki/Getting-started)
-* [Architecture](https://github.com/padrig64/TouchFramework/wiki/Architecture)
-* [HOWTOs](https://github.com/padrig64/TouchFramework/wiki/Howtos)
-* Online Javadoc: coming soon... (see Javadoc comments in [source code](https://github.com/padrig64/TouchFramework/))
+* [Getting started](https://github.com/padrig64/MultitouchFramework/wiki/Getting-started)
+* [Architecture](https://github.com/padrig64/MultitouchFramework/wiki/Architecture)
+* [HOWTOs](https://github.com/padrig64/MultitouchFramework/wiki/Howtos)
+* Online Javadoc: coming soon... (see Javadoc comments in [source code](https://github.com/padrig64/MultitouchFramework/))
 
 # Project access
 
-* Website: [http://padrig64.github.com/TouchFramework/](http://padrig64.github.com/TouchFramework/)
-* Wiki: [https://github.com/padrig64/TouchFramework/wiki](https://github.com/padrig64/TouchFramework/wiki)
-* Source code: [https://github.com/padrig64/TouchFramework/](https://github.com/padrig64/TouchFramework/)
+* Website: [http://padrig64.github.com/MultitouchFramework/](http://padrig64.github.com/MultitouchFramework/)
+* Wiki: [https://github.com/padrig64/MultitouchFramework/wiki](https://github.com/padrig64/MultitouchFramework/wiki)
+* Source code: [https://github.com/padrig64/MultitouchFramework/](https://github.com/padrig64/MultitouchFramework/)
 * Maven Central: coming soon...
 
 # License
 
-The TouchFramework is provided under the [Simplified BSD License (2-clause)](https://raw.github.com/padrig64/TouchFramework/master/LICENSE.txt).
+The MultitouchFramework is provided under the [Simplified BSD License (2-clause)](https://raw.github.com/padrig64/MultitouchFramework/master/LICENSE.txt).
