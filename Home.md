@@ -17,6 +17,7 @@ TODO
 # Documentation
 
 * [Getting started](https://github.com/padrig64/MultitouchFramework/wiki/Getting-started)
+* [Features](https://github.com/padrig64/MultitouchFramework/wiki/Features)
 * [Architecture](https://github.com/padrig64/MultitouchFramework/wiki/Architecture)
 * [HOWTOs](https://github.com/padrig64/MultitouchFramework/wiki/Howtos)
 * Online Javadoc: coming soon... (see Javadoc comments in [source code](https://github.com/padrig64/MultitouchFramework/))
