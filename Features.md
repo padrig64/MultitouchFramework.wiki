@@ -2,7 +2,7 @@
 
 The MultitouchFramework is not yet ready for use in a real project. The API is still likely to change in the very short term.
 
-Items marked with (v) are already implemented and are part of the framework. Items marked with (~) are partially implemented in the framework. Items marked with (-) are yet to be implemented but will be part of the framework in the future. But this does not mean that they cannot be achieved using this framework.
+Items marked with (v) are already implemented and are part of the framework. Items marked with (~) are partially implemented in the framework. Items marked with (-) are yet to be implemented but will be part of the framework in the future. But this does not mean that they cannot be built using this framework.
 
 **General**
 
