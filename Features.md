@@ -20,6 +20,7 @@ Items marked with (v) are already implemented and are part of the framework. Ite
  * (v) Allow to plug custom processing blocks;
  * (v) Allow to plug custom input sources;
  * (v) Allow to plug custom gesture recognizers;
+ * (-) Take CTRL, SHIFT, META, ALT, etc. into account;
  * (~) Anything useful you can imagine.
 
 **Input**
