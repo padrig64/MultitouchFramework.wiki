@@ -11,30 +11,30 @@ The input of the blocks are the output of the block(s) they are queued to. Block
 Input blocks are the source blocks that produce cursors representing contacts with the touch surface.
 
 The following input blocks are currently available:
-* TuioSource: this block receives input data from a TUIO server and produces Cursors to be processed by the sub-sequent blocks.
+* **TuioSource**: this block receives input data from a TUIO server and produces Cursors to be processed by the sub-sequent blocks.
 
 The following input blocks are expected in the future:
-* WindowsTouchSource: this block is meant to produce Cursors from Windows Touch events. It is therefore dedicated to the Windows platform only.
-* OSXSource: this block is meant to produce Cursors from a Magic Trackpad, Magic Mouse or simply a MacBook's trackpad. It is therefore dedicated to the OS X platform only.
+* _WindowsTouchSource_: this block is meant to produce Cursors from Windows Touch events. It is therefore dedicated to the Windows platform only.
+* _OSXSource_: this block is meant to produce Cursors from a Magic Trackpad, Magic Mouse or simply a MacBook's trackpad. It is therefore dedicated to the OS X platform only.
 
 # Filtering
 
 Filter blocks typically process the cursors to transform them, to smoothen their movements, etc.
 
 The following filter blocks are currently available:
-* BoundingBoxFilter: this block filters the cursors to reduce the tiny noisy movements that often occur even when not moving the point of contact on the touch surface. This is often the case using TUIO input on some touch tables for instance. The output cursors of this block are more stable. This can be a cheap (in terms of performance) alternative to a low-pass filter that would only allow movements of low frequency.
-* NoChangeFilter: this block filters out events from the previous block by not triggering the sub-sequent blocks when the output event would be exactly the same as the previous output events. This removes, for instance, all STATIONARY events that are often triggered in touch frameworks. This blocks greatly reduces the number of events and therefore increase the overall performance.
+* **BoundingBoxFilter**: this block filters the cursors to reduce the tiny noisy movements that often occur even when not moving the point of contact on the touch surface. This is often the case using TUIO input on some touch tables for instance. The output cursors of this block are more stable. This can be a cheap (in terms of performance) alternative to a low-pass filter that would only allow movements of low frequency.
+* **NoChangeFilter**: this block filters out events from the previous block by not triggering the sub-sequent blocks when the output event would be exactly the same as the previous output events. This removes, for instance, all STATIONARY events that are often triggered in touch frameworks. This blocks greatly reduces the number of events and therefore increase the overall performance.
 
 # Dispatching
 
 Dispatch blocks associate the cursors to specific touchable regions on the screen. They are useful, for instance, when the input cursors are only generated per-device instead of per-region or per-GUI-component. This is particularly the case of TUIO input.
 
 The following dispatch blocks are currently available:
-* SimpleCursorToRegionDispatcher: this block dispatches cursors to pre-registered regions on the screen. It is not bound to any GUI framework.
+* **SimpleCursorToRegionDispatcher**: this block dispatches cursors to pre-registered regions on the screen. It is not bound to any GUI framework.
 
 The following dispatch blocks are expected in the future:
-* CursorToComponentDispatcher: this block dispatches cursors to AWT/Swing components.
-* CursorToNodeDispatcher: this block dispatches cursors to JavaFX nodes in a scene graph.
+* _CursorToComponentDispatcher_: this block dispatches cursors to AWT/Swing components.
+* _CursorToNodeDispatcher_: this block dispatches cursors to JavaFX nodes in a scene graph.
 
 # Gesture recognition
 
