@@ -1,24 +1,28 @@
 -
 
-The framework allows you to connect a series of blocks together to process the touch input. Blocks may be used to produce cursors that are representing contacts with the touch surface and that will be further processed, to filter the cursors, to remove useless events, to re-schedule further treatment on other threads, to dispatch/associate the cursors to different regions on the screen, to recognize gestures, to add inertia, etc.
+The framework allow to connect a series of blocks together to process the touch input. Blocks may be used to produce cursors that are representing contacts with the touch surface and that will be further processed, to filter the cursors, to remove useless events, to re-schedule further treatment on other threads, to dispatch/associate the cursors to different regions on the screen, to recognize gestures, to add inertia, etc.
+
+Typically, a block can only be queued to a single other block. However, stateless blocks could be potentially queued to several other blocks. Also, several blocks can be queued to a same other block. Therefore, the flow of touch data (e.g. cursors) can be seen as a river with its bifurcations.
+
+The input of the blocks are the output of the block(s) they are queued to. Blocks produce output to be used by queued blocks.
 
 # Input
 
 Input blocks are the source blocks that produce cursors representing contacts with the touch surface.
 
 The following input blocks are currently available:
-* TuioSource: this block receives input data from a TUIO server and produces Cursors to be used by the sub-sequent blocks.
+* TuioSource: this block receives input data from a TUIO server and produces Cursors to be processed by the sub-sequent blocks.
 
 The following input blocks are expected in the future:
-* WindowsTouchSource: this block is meant to produce Cursors from Windows Touch events. It is therefore only dedicated to the Windows platform.
-* OSXSource: this block is meant to produce Cursors from a Magic Trackpad, Magic Mouse or simply a MacBook's trackpad. It is therefore dedicated to the OS X platform.
+* WindowsTouchSource: this block is meant to produce Cursors from Windows Touch events. It is therefore dedicated to the Windows platform only.
+* OSXSource: this block is meant to produce Cursors from a Magic Trackpad, Magic Mouse or simply a MacBook's trackpad. It is therefore dedicated to the OS X platform only.
 
 # Filtering
 
 Filter blocks typically process the cursors to transform them, to smoothen their movements, etc.
 
 The following filter blocks are currently available:
-* BoundingBoxFilter: this block filters the cursors to reduces the tiny noisy movements that often occur even when not moving the contact on the touch surface. This is often the case using TUIO input on some touch tables. The output cursors of this block are therefore more stable. This can be a cheap (in terms of performance) alternative to a low-pass filter that would only allow movements of low frequency.
+* BoundingBoxFilter: this block filters the cursors to reduce the tiny noisy movements that often occur even when not moving the point of contact on the touch surface. This is often the case using TUIO input on some touch tables for instance. The output cursors of this block are more stable. This can be a cheap (in terms of performance) alternative to a low-pass filter that would only allow movements of low frequency.
 * NoChangeFilter: this block filters out events from the previous block by not triggering the sub-sequent blocks when the output event would be exactly the same as the previous output events. This removes, for instance, all STATIONARY events that are often triggered in touch frameworks. This blocks greatly reduces the number of events and therefore increase the overall performance.
 
 # Dispatching
