@@ -41,9 +41,9 @@ The following dispatch blocks are expected in the future:
 Gesture recognition blocks generate GestureEvents when some gesture are recognized. Typically, one block recognizes only one gesture.
 
 The following gesture recognition blocks are currently available:
-* TapRecognizer: this block recognizes taps performed with a configurable number of fingers. This can be used, for instance, to action a button (region), to select an object on a map, etc.
-* DragRecognizer: this block recognizes a drag gesture performed with a configurable number of fingers. This can be used, for instance, to drag an object (region) on the screen, to pan a map, etc.
-* PinchSpreadRecognizer: this block recognizes a pinch/spread gesture performed with a configurable number of fingers. This can be used, for instance, to collapse/expand and object (region) on the screen, the zoom out/in a map, etc.
+* **TapRecognizer**: this block recognizes taps performed with a configurable number of fingers. This can be used, for instance, to action a button (region), to select an object on a map, etc.
+* **DragRecognizer**: this block recognizes a drag gesture performed with a configurable number of fingers. This can be used, for instance, to drag an object (region) on the screen, to pan a map, etc.
+* **PinchSpreadRecognizer**: this block recognizes a pinch/spread gesture performed with a configurable number of fingers. This can be used, for instance, to collapse/expand and object (region) on the screen, the zoom out/in a map, etc.
 
 The following gesture recognition blocks are expected in the future:
 ...
