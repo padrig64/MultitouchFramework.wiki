@@ -37,6 +37,7 @@ The following dispatch blocks are currently available:
 The following dispatch blocks are expected in the future:
 * _CursorToComponentDispatcher_: this block dispatches cursors to AWT/Swing components.
 * _CursorToNodeDispatcher_: this block dispatches cursors to JavaFX nodes in a scene graph.
+* _CursorToUserDispatcher_: this block dispatches cursors to different user based on the region of the screen they interact. This can be useful if your touch device cannot make the distinction between different users.
 
 ## Gesture recognition
 
