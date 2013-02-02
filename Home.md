@@ -8,7 +8,7 @@ Most of Java frameworks and engines for handling touch input available on the in
  * They miss ready-to-use gesture recognition algorithms or their gestures are not configurable enough: additional effort is needed to build meaningful touch-enabled applications;
  * They are not free and/or open-source, or their license is not permissive enough to integrate with other projects and to be used in commercial products.
 
-The MultitouchFramework is meant to overcome all these issues. The ultimate goal is to be very flexible, and yet very easy and ready to use, to cover the handling of touch inputs from A to Z (including pre-filtering, gesture recognition, post filtering, etc.), and to be available under a permissive license.
+The MultitouchFramework is meant to overcome all these issues. The ultimate goal is to be very flexible, and yet very easy and ready to use, to cover the handling of touch inputs from A to Z (including pre-filtering, gesture recognition, post-filtering, etc.), and to be available under a permissive license.
 
 # Description
 
