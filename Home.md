@@ -15,7 +15,7 @@ The MultitouchFramework is meant to overcome all these issues. The ultimate goal
 The MultitouchFramework allows to process touch input by connecting blocks together. Blocks can be, for example:
 * Sources: they provide cursors resulting from touches on the touchable surface, via TUIO, Windows Touch events, etc.
 * Filters: they smoothen the cursors, remove the noise, reduce the number of events, add inertia, re-schedule further processing on a different thread, etc.
-* Dispatchers: they associate the cursors to specific regions on the screen.
+* Dispatchers: they associate the cursors to specific regions on the screen, possibly translating their coordinates.
 * Gesture recognizers: they recognize gestures (drag, swipe, tap, etc.) from the cursors for specific regions.
 * Gesture filters: they further transform the output from the gesture recognizers, by adding inertia, re-scheduling further processing on a different thread, etc.
 * Gesture listeners: they simply perform actions on the end application when gestures are recognized.
