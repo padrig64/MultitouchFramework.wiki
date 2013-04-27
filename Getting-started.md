@@ -8,7 +8,7 @@ The input of the blocks is the output of the queued block(s).
 
 Here is an example of chain of blocks:
 
-1 Input => 1 BoundingBoxFilter => 1 NoChangeFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener
+`1 Input => 1 BoundingBoxFilter => 1 NoChangeFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener`
 
 This example contains one input block which creates cursors that are first processed by the BoundingBoxFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
 
@@ -16,11 +16,11 @@ The chain of blocks can be constructed in the code using the regular API and the
 
 ## Regular API
 
-The regular API is 
+The regular API provides more flexibility by creating each block, configuring them, and connecting them to each other. It is simple, but may still result in some relatively large amount of code for complex block chains.
 
 Here is how to code the above example using the regular API:
 
-`<TODO>`
+`TODO`
 
 ## Builder API
 
@@ -30,7 +30,7 @@ The DSL is currently quite limited, but will evolved in the future and can alrea
 
 Here is how to code the above example using the builder API:
 
-`<TODO>`
+`TODO`
 
 Below is a description of the blocks you can find in the MultitouchFramework.
 
@@ -91,4 +91,4 @@ The following scheduling blocks are currently available:
 ## Debug
 
 The following debug blocks are currently available:
-* **PrintStreamTouchAdapter**: This block prints out the received touch events to a specific PrintStream. This can be used, for instance, to print events on the standard output or standard error.
+* **PrintStreamAdapter**: This block prints out the received touch events to a specific PrintStream. This can be used, for instance, to print events on the standard output or standard error.
