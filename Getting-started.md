@@ -12,7 +12,27 @@ Here is an example of chain of blocks:
 
 This example contains one input block which creates cursors that are first processed by the BoundingBoxFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
 
-Below is a description of all the blocks you can find in the MultitouchFramework.
+The chain of blocks can be constructed in the code using the regular API and the builder API. Depending on your need and taste, you may choose one or the other.
+
+## Regular API
+
+The regular API is 
+
+Here is how to code the above example using the regular API:
+
+`<TODO>`
+
+## Builder API
+
+The builder API is a layer on top of the regular API and provides more convenience by using a simple DSL. This API offers lower type safety, as you may get class cast exceptions at runtime if you are not careful, but it can help in reducing the amount of code to write to construct the chain of blocks.
+
+The DSL is currently quite limited, but will evolved in the future and can already provides convenience and fluidity.
+
+Here is how to code the above example using the builder API:
+
+`<TODO>`
+
+Below is a description of the blocks you can find in the MultitouchFramework.
 
 # Available blocks
 
@@ -72,7 +92,3 @@ The following scheduling blocks are currently available:
 
 The following debug blocks are currently available:
 * **PrintStreamTouchAdapter**: This block prints out the received touch events to a specific PrintStream. This can be used, for instance, to print events on the standard output or standard error.
-
-# Example
-
-To be continued...
