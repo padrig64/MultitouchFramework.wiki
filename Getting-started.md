@@ -4,7 +4,7 @@ The framework lets you connect a series of blocks together to process the touch 
 
 Typically, a block can only be queued to a single other block. However, stateless blocks could potentially be queued to several other blocks. Also, several blocks can be queued to a same block. Therefore, the flow of touch data (e.g. cursors) can be seen as a river with its bifurcations.
 
-The input of the blocks are the output of the block(s) they are queued to. Blocks produce output to be used by queued blocks.
+The input of the blocks is the output of the queued block(s).
 
 # Blocks
 
