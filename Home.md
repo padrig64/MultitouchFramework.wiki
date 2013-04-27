@@ -1,4 +1,5 @@
 The MultitouchFramework is a simple and flexible Java framework facilitating the handling of multitouch input and the gesture recognition.
+
 This page gives some general information about the project.
 
 # Goal
