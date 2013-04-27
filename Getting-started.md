@@ -4,13 +4,17 @@ Typically, a block can only be queued to a single other block. However, stateles
 
 The input of the blocks is the output of the queued block(s).
 
-# Blocks
+# Example
 
 Here is an example of chain of blocks:
+
 1 Input => 1 BoundingBoxFilter => 1 NoChangeFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener
+
 This example contains one input block which creates cursors that are first processed by the BoundingBoxFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
 
 Below is a description of all the blocks you can find in the MultitouchFramework.
+
+# Available blocks
 
 ## Input
 
