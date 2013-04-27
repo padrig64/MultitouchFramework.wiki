@@ -7,8 +7,8 @@ The input of the blocks is the output of the queued block(s).
 # Blocks
 
 Here is an example of chain of blocks:
-1 Input => 1 BoundingBoxFilter => 1 NoChangeFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 GestureInertiaFilter => 1..* GestureListener
-This example contains one input block which creates cursors that are first processed by the BoundingBoxFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by 
+1 Input => 1 BoundingBoxFilter => 1 NoChangeFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener
+This example contains one input block which creates cursors that are first processed by the BoundingBoxFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
 
 Below is a description of all the blocks you can find in the MultitouchFramework.
 
@@ -35,9 +35,9 @@ The following filter blocks are currently available:
 * **IncludeUserFilter**: This block filters out all the cursors that are not performed by the specified users.
 * **ExcludeUserFilter**: This block filters out all the cursors that are performed by the specified users.
 
-## Dispatching
+## Dispatch
 
-Dispatch blocks associate the cursors to specific touchable targets on the screen. They are useful, for instance, when the input cursors are only generated per-device instead of per-touch-target or per-GUI-component. This is particularly the case of TUIO input.
+Dispatch blocks associate the cursors to specific touchable targets on the screen, to specific users around a touch table, etc.. They are useful, for instance, when the input cursors are only generated per-device instead of per-touch-target or per-GUI-component. This is particularly the case of TUIO input.
 
 The following dispatch blocks are currently available:
 * **SimpleCursorToTouchTargetDispatcher**: This block dispatches cursors to pre-registered touch targets on the screen. It is not bound to any GUI framework.
@@ -58,6 +58,16 @@ The following gesture recognition blocks are currently available:
 
 The following gesture recognition blocks are expected in the future:
 * **RotateRecognizer**: This block recognizes rotations performed with a configurable number of fingers. This can be used, for instance, to rotate an object on a map, to rotate a map, etc.
+
+## Scheduling
+
+The following scheduling blocks are currently available:
+* **EDTScheduler**: This block re-schedules the processing of the touch events by the queued blocks on the Swing Event Dispatch Thread. This can be used, for instance, to handle touch events performed on Swing components, to paint on a canvas, etc.
+
+## Debug
+
+The following debug blocks are currently available:
+* **PrintStreamTouchAdapter**: This block prints out the received touch events to a specific PrintStream. This can be used, for instance, to print events on the standard output or standard error.
 
 # Example
 
