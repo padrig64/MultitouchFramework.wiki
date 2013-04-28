@@ -36,6 +36,9 @@ Below is a description of the blocks you can find in the MultitouchFramework.
 
 # Available blocks
 
+| Block | Input | Output |
+| TuioSource | - | CursorUpdateEvent |
+
 ## Input
 
 Input blocks are the source blocks that produce cursors representing contacts with the touch surface.
