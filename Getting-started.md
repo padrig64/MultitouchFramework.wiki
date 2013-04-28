@@ -45,7 +45,7 @@ SimpleCursorToTouchTargetDispatcher | CursorUpdateEvent | CursorUpdateEvent | Wi
 DragRecognizer                      | CursorUpdateEvent | DragEvent         |
 PinchSpreadRecognizer               | CursorUpdateEvent | PinchSpreadEvent  |
 TapRecognizer                       | CursorUpdateEvent | TapEvent          |
-IncludeTouchTargetFilter            | Any TouchEvent    | Same as input     
+IncludeTouchTargetFilter            | Any TouchEvent    | Same as input     |
 ExcludeTouchTargetFilter            | Any TouchEvent    | Same as input     |
 IncludeUserFilter                   | Any TouchEvent    | Same as input     |
 ExcludeUserFilter                   | Any TouchEvent    | Same as input     |
@@ -70,10 +70,10 @@ Filter blocks typically process the cursors to transform them, to smoothen their
 The following filter blocks are currently available:
 * **BoundingBoxFilter**: This block filters the cursors to reduce the tiny noisy movements that often occur even when not moving the point of contact on the touch surface. This is often the case using TUIO input on some touch tables for instance. The output cursors of this block are more stable. This can be a cheap (in terms of performance) alternative to a low-pass filter that would only allow movements of low frequency.
 * **NoChangeFilter**: This block filters out events from the previous block by not triggering the sub-sequent blocks when the output event would be exactly the same as the previous output events. This removes, for instance, all STATIONARY events that are often triggered in touch frameworks. This blocks greatly reduces the number of events and therefore increase the overall performance.
-* **IncludeTouchTargetFilter**: This block filters out all the cursors that are not touching the specified touch targets. This block can be used, for instance, after a cursor-to-touch-target dispatcher and before gesture recognizers to make sure that gesture recognition is performed only on some touch targets.
-* **ExcludeTouchTargetFilter**: This block filters out all the cursors that are touch the specified touch targets. This block can be used, for instance, after a cursor-to-touch-target dispatcher and before gesture recognizers to make sure that gesture recognition is not done on every single touch target.
-* **IncludeUserFilter**: This block filters out all the cursors that are not performed by the specified users.
-* **ExcludeUserFilter**: This block filters out all the cursors that are performed by the specified users.
+* **IncludeTouchTargetFilter**: This block filters out all the cursors that are not touching the specified touch targets. This block can be used, for instance, after a cursor-to-touch-target dispatcher and before gesture recognizers to make sure that gesture recognition is performed only on some touch targets. Note that in order to avoid unnecessary processing, you may use this block as early as possible in the chain.
+* **ExcludeTouchTargetFilter**: This block filters out all the cursors that are touch the specified touch targets. This block can be used, for instance, after a cursor-to-touch-target dispatcher and before gesture recognizers to make sure that gesture recognition is not done on every single touch target. Note that in order to avoid unnecessary processing, you may use this block as early as possible in the chain.
+* **IncludeUserFilter**: This block filters out all the cursors that are not performed by the specified users. Note that in order to avoid unnecessary processing, you may use this block as early as possible in the chain.
+* **ExcludeUserFilter**: This block filters out all the cursors that are performed by the specified users. Note that in order to avoid unnecessary processing, you may use this block as early as possible in the chain.
 
 ## Dispatch
 
@@ -102,7 +102,7 @@ The following gesture recognition blocks are expected in the future:
 ## Scheduling
 
 The following scheduling blocks are currently available:
-* **EDTScheduler**: This block re-schedules the processing of the touch events by the queued blocks on the Swing Event Dispatch Thread. This can be used, for instance, to handle touch events performed on Swing components, to paint on a canvas, etc.
+* **EDTScheduler**: This block re-schedules the processing of the touch events by the queued blocks on the Swing Event Dispatch Thread. This can be used, for instance, to handle touch events performed on Swing components, to paint on a canvas, etc. Note that in order to minimize the impact of processing touch events on the EDT and keeping the user interface of a Swing application as responsive as possible, it is best to use it in the leaf blocks of the chain.
 
 ## Debug
 
