@@ -41,14 +41,14 @@ Block                               | Input             | Output            | Re
 TuioSource                          | -                 | CursorUpdateEvent |
 BoundingBoxFilter                   | CursorUpdateEvent | CursorUpdateEvent |
 NoChangeFilter                      | CursorUpdateEvent | CursorUpdateEvent |
-IncludeTouchTargetFilter            | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
-ExcludeTouchTargetFilter            | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
-IncludeUserFilter                   | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
-ExcludeUserFilter                   | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
 SimpleCursorToTouchTargetDispatcher | CursorUpdateEvent | CursorUpdateEvent | Will soon have a shorter name
 DragRecognizer                      | CursorUpdateEvent | DragEvent         |
 PinchSpreadRecognizer               | CursorUpdateEvent | PinchSpreadEvent  |
 TapRecognizer                       | CursorUpdateEvent | TapEvent          |
+IncludeTouchTargetFilter            | Any TouchEvent    | Same as input     |
+ExcludeTouchTargetFilter            | Any TouchEvent    | Same as input     |
+IncludeUserFilter                   | Any TouchEvent    | Same as input     |
+ExcludeUserFilter                   | Any TouchEvent    | Same as input     |
 EDTScheduler                        | Any TouchEvent    | Same as input     |
 PrintStreamAdapter                  | Any TouchEvent    | -                 |
 
