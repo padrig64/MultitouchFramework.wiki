@@ -36,8 +36,16 @@ Below is a description of the blocks you can find in the MultitouchFramework.
 
 # Available blocks
 
-| Block | Input | Output |
-| TuioSource | - | CursorUpdateEvent |
+Block                    | Input             | Output            | Remark
+-------------------------|-------------------|-------------------|-------
+TuioSource               | -                 | CursorUpdateEvent |
+BoundingBoxFilter        | CursorUpdateEvent | CursorUpdateEvent |
+NoChangeFilter           | CursorUpdateEvent | CursorUpdateEvent |
+IncludeTouchTargetFilter | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+ExcludeTouchTargetFilter | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+IncludeUserFilter        | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+ExcludeUserFilter        | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+
 
 ## Input
 
