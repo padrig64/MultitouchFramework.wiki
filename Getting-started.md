@@ -36,16 +36,21 @@ Below is a description of the blocks you can find in the MultitouchFramework.
 
 # Available blocks
 
-Block                    | Input             | Output            | Remark
--------------------------|-------------------|-------------------|-------
-TuioSource               | -                 | CursorUpdateEvent |
-BoundingBoxFilter        | CursorUpdateEvent | CursorUpdateEvent |
-NoChangeFilter           | CursorUpdateEvent | CursorUpdateEvent |
-IncludeTouchTargetFilter | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
-ExcludeTouchTargetFilter | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
-IncludeUserFilter        | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
-ExcludeUserFilter        | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
-
+Block                               | Input             | Output            | Remark
+------------------------------------|-------------------|-------------------|-------
+TuioSource                          | -                 | CursorUpdateEvent |
+BoundingBoxFilter                   | CursorUpdateEvent | CursorUpdateEvent |
+NoChangeFilter                      | CursorUpdateEvent | CursorUpdateEvent |
+IncludeTouchTargetFilter            | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+ExcludeTouchTargetFilter            | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+IncludeUserFilter                   | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+ExcludeUserFilter                   | CursorUpdateEvent | CursorUpdateEvent | Will soon support any type of event
+SimpleCursorToTouchTargetDispatcher | CursorUpdateEvent | CursorUpdateEvent | Will soon have a shorter name
+DragRecognizer                      | CursorUpdateEvent | DragEvent         |
+PinchSpreadRecognizer               | CursorUpdateEvent | PinchSpreadEvent  |
+TapRecognizer                       | CursorUpdateEvent | TapEvent          |
+EDTScheduler                        | Any TouchEvent    | Same as input     |
+PrintStreamAdapter                  | Any TouchEvent    | -                 |
 
 ## Input
 
