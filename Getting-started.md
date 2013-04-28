@@ -45,7 +45,7 @@ SimpleCursorToTouchTargetDispatcher | CursorUpdateEvent | CursorUpdateEvent | Wi
 DragRecognizer                      | CursorUpdateEvent | DragEvent         |
 PinchSpreadRecognizer               | CursorUpdateEvent | PinchSpreadEvent  |
 TapRecognizer                       | CursorUpdateEvent | TapEvent          |
-IncludeTouchTargetFilter            | Any TouchEvent    | Same as input     |
+IncludeTouchTargetFilter            | Any TouchEvent    | Same as input     
 ExcludeTouchTargetFilter            | Any TouchEvent    | Same as input     |
 IncludeUserFilter                   | Any TouchEvent    | Same as input     |
 ExcludeUserFilter                   | Any TouchEvent    | Same as input     |
