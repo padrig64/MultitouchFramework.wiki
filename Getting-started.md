@@ -8,9 +8,9 @@ The input of the blocks is the output of the queued block(s).
 
 Here is an example of chain of blocks:
 
-1 Input => 1 BoundingBoxFilter => 1 NoChangeFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener
+1 InputSource => 1 BoundingBoxCursorFilter => 1 NoChangeCursorFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener
 
-This example contains one input block which creates cursors that are first processed by the BoundingBoxFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
+This example contains one InputSource block which creates cursors that are first processed by the BoundingBoxCursorFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeCursorFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
 
 The chain of blocks can be constructed in the code using the regular API and the builder API. Depending on your need and taste, you may choose one or the other.
 
@@ -39,8 +39,8 @@ Below is a description of the blocks you can find in the MultitouchFramework.
 Block                               | Input             | Output            | Remark
 ------------------------------------|-------------------|-------------------|-------
 TuioSource                          | -                 | CursorUpdateEvent |
-BoundingBoxFilter                   | CursorUpdateEvent | CursorUpdateEvent |
-NoChangeFilter                      | CursorUpdateEvent | CursorUpdateEvent |
+BoundingBoxCursorFilter             | CursorUpdateEvent | CursorUpdateEvent |
+NoChangeCursorFilter                | CursorUpdateEvent | CursorUpdateEvent |
 SimpleCursorToTouchTargetDispatcher | CursorUpdateEvent | CursorUpdateEvent | Will soon have a shorter name
 DragRecognizer                      | CursorUpdateEvent | DragEvent         |
 PinchSpreadRecognizer               | CursorUpdateEvent | PinchSpreadEvent  |
@@ -68,8 +68,8 @@ The following input blocks are expected in the future:
 Filter blocks typically process the cursors to transform them, to smoothen their movements, etc.
 
 The following filter blocks are currently available:
-* **BoundingBoxFilter**: This block filters the cursors to reduce the tiny noisy movements that often occur even when not moving the point of contact on the touch surface. This is often the case using TUIO input on some touch tables for instance. The output cursors of this block are more stable. This can be a cheap (in terms of performance) alternative to a low-pass filter that would only allow movements of low frequency.
-* **NoChangeFilter**: This block filters out events from the previous block by not triggering the sub-sequent blocks when the output event would be exactly the same as the previous output events. This removes, for instance, all STATIONARY events that are often triggered in touch frameworks. This blocks greatly reduces the number of events and therefore increase the overall performance.
+* **BoundingBoxCursorFilter**: This block filters the cursors to reduce the tiny noisy movements that often occur even when not moving the point of contact on the touch surface. This is often the case using TUIO input on some touch tables for instance. The output cursors of this block are more stable. This can be a cheap (in terms of performance) alternative to a low-pass filter that would only allow movements of low frequency.
+* **NoChangeCursorFilter**: This block filters out events from the previous block by not triggering the sub-sequent blocks when the output event would be exactly the same as the previous output events. This removes, for instance, all STATIONARY events that are often triggered in touch frameworks. This blocks greatly reduces the number of events and therefore increase the overall performance.
 * **IncludeTouchTargetFilter**: This block filters out all the cursors that are not touching the specified touch targets. This block can be used, for instance, after a cursor-to-touch-target dispatcher and before gesture recognizers to make sure that gesture recognition is performed only on some touch targets. Note that in order to avoid unnecessary processing, you may use this block as early as possible in the chain.
 * **ExcludeTouchTargetFilter**: This block filters out all the cursors that are touch the specified touch targets. This block can be used, for instance, after a cursor-to-touch-target dispatcher and before gesture recognizers to make sure that gesture recognition is not done on every single touch target. Note that in order to avoid unnecessary processing, you may use this block as early as possible in the chain.
 * **IncludeUserFilter**: This block filters out all the cursors that are not performed by the specified users. Note that in order to avoid unnecessary processing, you may use this block as early as possible in the chain.
