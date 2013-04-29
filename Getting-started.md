@@ -30,7 +30,7 @@ The DSL is currently quite limited, but will evolved in the future and can alrea
 
 Here is how to code the above example using the builder API:
 
-`ChainBuilder
+`ChainBuilder\
     .queue(new TuioSource())
     .queue(new BoundingBoxCursorFilter()
     .queue(new NoChangeCursorFilter())
