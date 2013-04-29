@@ -20,14 +20,7 @@ The regular API provides more flexibility by creating each block, configuring th
 
 Here is how to code the above example using the regular API:
 
-`ChainBuilder
-    .queue(new TuioSource())
-    .queue(new BoundingBoxCursorFilter()
-    .queue(new NoChangeCursorFilter())
-    .queue(new CursorToComponentDispatcher()
-    .queue(new IncludeTouchTargetFilter(myTarget1, myTarget2)
-    .queue(new TapGestureRecognizer())
-    .queue(new MyTapAdapter())`
+`TODO`
 
 ## Builder API
 
@@ -37,7 +30,14 @@ The DSL is currently quite limited, but will evolved in the future and can alrea
 
 Here is how to code the above example using the builder API:
 
-`TODO`
+`ChainBuilder
+    .queue(new TuioSource())
+    .queue(new BoundingBoxCursorFilter()
+    .queue(new NoChangeCursorFilter())
+    .queue(new CursorToComponentDispatcher()
+    .queue(new IncludeTouchTargetFilter(myTarget1, myTarget2)
+    .queue(new TapGestureRecognizer())
+    .queue(new MyTapAdapter())`
 
 Below is a description of the blocks you can find in the MultitouchFramework.
 
