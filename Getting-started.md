@@ -8,9 +8,9 @@ The input of the blocks is the output of the queued block(s).
 
 Here is an example of chain of blocks:
 
-1 InputSource => 1 BoundingBoxCursorFilter => 1 NoChangeCursorFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener
+1 TuioInputSource => 1 BoundingBoxCursorFilter => 1 NoChangeCursorFilter => 1 CursorToTouchTargetDispatcher => * TouchTargetFilter => 1..* GestureRecognizer => 0..1 InertiaFilter => 1..* GestureListener
 
-This example contains one InputSource block which creates cursors that are first processed by the BoundingBoxCursorFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeCursorFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
+This example contains one TuioInputSource block which creates cursors from TUIO events that are first processed by the BoundingBoxCursorFilter in order to minimize the noise of cursor movements. The output cursors are then processed by the NoChangeCursorFilter to eliminate redundant cursor events. The output cursors are then processed by the CursorToTouchTargetDispatcher in order to find touched targets on the screen. The output is then processed by one or several GestureRecognizers in order to recognize different gestures from the cursors. The output gestures are may then be processed by an InertiaFilter (for instance, when scrolling). The output is then processed by gesture listeners to actually perform the action on the touch targets (for instance, change the viewport of a scrolled list, panning a map, etc.).
 
 The chain of blocks can be constructed in the code using the regular API and the builder API. Depending on your need and taste, you may choose one or the other.
 
@@ -20,7 +20,14 @@ The regular API provides more flexibility by creating each block, configuring th
 
 Here is how to code the above example using the regular API:
 
-`TODO`
+`ChainBuilder
+    .queue(new TuioSource())
+    .queue(new BoundingBoxCursorFilter()
+    .queue(new NoChangeCursorFilter())
+    .queue(new CursorToComponentDispatcher()
+    .queue(new IncludeTouchTargetFilter(myTarget1, myTarget2)
+    .queue(new TapGestureRecognizer())
+    .queue(new MyTapAdapter())`
 
 ## Builder API
 
