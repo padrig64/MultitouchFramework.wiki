@@ -85,7 +85,7 @@ The following filter blocks are currently available:
 
 ## Dispatch
 
-Dispatch blocks associate the cursors to specific touchable targets on the screen, to specific users around a touch table, etc.. They are useful, for instance, when the input cursors are only generated per-device instead of per-touch-target or per-GUI-component. This is particularly the case of TUIO input.
+Dispatch blocks are actually filters that associate the cursors to specific touchable targets on the screen, to specific users around a touch table, etc.. They are useful, for instance, when the input cursors are only generated per-device instead of per-touch-target or per-GUI-component. This is particularly the case of TUIO input.
 
 The following dispatch blocks are currently available:
 * **SimpleCursorToTouchTargetDispatcher**: This block dispatches cursors to pre-registered touch targets on the screen. It is not bound to any GUI framework.
