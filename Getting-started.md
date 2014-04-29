@@ -30,7 +30,7 @@ The DSL is currently quite limited, but will evolved in the future and can alrea
 
 Here is how to code the above example using the builder API:
 
-`
+```java
 ChainBuilder
 .queue(new TuioSource())
 .queue(new BoundingBoxCursorFilter()
@@ -38,7 +38,8 @@ ChainBuilder
 .queue(new CursorToComponentDispatcher()
 .queue(new IncludeTouchTargetFilter(myTarget1, myTarget2)
 .queue(new TapGestureRecognizer())
-.queue(new MyTapAdapter())`
+.queue(new MyTapAdapter())
+````
 
 Below is a description of the blocks you can find in the MultitouchFramework.
 
