@@ -117,3 +117,11 @@ The following scheduling blocks are currently available:
 
 The following debug blocks are currently available:
 * **PrintStreamAdapter**: This block prints out the received touch events to a specific PrintStream. This can be used, for instance, to print events on the standard output or standard error.
+
+# Demo
+
+The demo application can be found in the [multitouchframework-demo](https://github.com/padrig64/MultitouchFramework/tree/master/multitouchframework-demo/src/main/java/com/github/multitouchframework/demo) package.
+
+In order to run it, just check it out from git, compile it and run the MultitouchFrameworkDemo. For better understanding of how the framework works, you may have a look to the initChain() method of the [MultitouchFrameworkDemo](https://github.com/padrig64/MultitouchFramework/blob/master/multitouchframework-demo/src/main/java/com/github/multitouchframework/demo/MultitouchFrameworkDemo.java) class.
+
+Note that the demo application makes use of a TUIO client listening on port the default port 3333. So you will need a TUIO server running on your machine. The TUIO server may be provided with your touch device drivers or may be part of another standalone product. But it is not part of the the MultitouchFramework.
