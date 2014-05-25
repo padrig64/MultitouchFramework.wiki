@@ -122,6 +122,10 @@ The following debug blocks are currently available:
 
 The demo application can be found in the [multitouchframework-demo](https://github.com/padrig64/MultitouchFramework/tree/master/multitouchframework-demo/src/main/java/com/github/multitouchframework/demo) package.
 
-In order to run it, just check it out from git, compile it and run the MultitouchFrameworkDemo. For better understanding of how the framework works, you may have a look to the initChain() method of the [MultitouchFrameworkDemo](https://github.com/padrig64/MultitouchFramework/blob/master/multitouchframework-demo/src/main/java/com/github/multitouchframework/demo/MultitouchFrameworkDemo.java) class.
+In order to run it, just check it out from git, compile it and run the MultitouchFrameworkDemo. For better understanding of how the framework works, you may have a look at the initChain() method of the [MultitouchFrameworkDemo](https://github.com/padrig64/MultitouchFramework/blob/master/multitouchframework-demo/src/main/java/com/github/multitouchframework/demo/MultitouchFrameworkDemo.java) class.
 
 Note that the demo application makes use of a TUIO client listening on port the default port 3333. So you will need a TUIO server running on your machine. The TUIO server may be provided with your touch device drivers or may be part of another standalone product. But it is not part of the the MultitouchFramework.
+
+Also, the implementation of touch targets and the containing canvas of the demo application are only there for demo purposes and are not actually part of the framework.
+
+Finally, note that the demo application does not make use of the mouse and keyboard to manipulate the touch targets. At a later stage, the framework will provide blocks to convert mouse and keyboard events to cursor updates/tap/drag/rotate/etc. events.
