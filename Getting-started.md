@@ -106,7 +106,7 @@ The following gesture recognition blocks are currently available:
 * **PinchSpreadRecognizer**: This block recognizes a pinch/spread gesture performed with a configurable number of fingers. This can be used, for instance, to collapse/expand and object (touch target) on the screen, the zoom out/in a map, etc.
 
 The following gesture recognition blocks are expected in the future:
-* **RotateRecognizer**: This block recognizes rotations performed with a configurable number of fingers. This can be used, for instance, to rotate an object on a map, to rotate a map, etc.
+* _RotateRecognizer_: This block recognizes rotations performed with a configurable number of fingers. This can be used, for instance, to rotate an object on a map, to rotate a map, etc.
 
 ## Scheduling
 
