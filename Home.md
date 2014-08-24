@@ -10,11 +10,11 @@ Many Java frameworks and engines for handling touch input available on the inter
  * They miss ready-to-use gesture recognition algorithms or their gestures are not configurable enough: additional effort is needed to build meaningful touch-enabled applications;
  * They are not free and/or open-source, or their license is not permissive enough to integrate with other projects and to be used in commercial products.
 
-The MultitouchFramework is meant to overcome all these issues. The ultimate goal is to be very flexible, and yet easy and ready to use, to cover the handling of touch inputs from A to Z (including pre-filtering, gesture recognition, post-filtering, etc.), and to be available under a permissive license.
+The MultitouchFramework is meant to overcome all these issues, by filling the gap between low-level multitouch technologies (such as TUIO) and high-level toolkits and/or application frameworks (for instance, Swing). Therefore, it remains at a relatively low level compared to your application code. 
+
+The ultimate end-result is to be very flexible, and yet easy and ready to use, to cover the handling of touch inputs from A to Z (including pre-filtering, gesture recognition, post-filtering, etc.), and to be available under a permissive license.
 
 # Description
-
-The MultitouchFramework remains at a relatively low level, compared to application code. The idea is to fill the gap between low-level multitouch technology (such as TUIO) and high-level toolkit and/or application frameworks (for instance, Swing).
 
 The MultitouchFramework allows to process touch input by connecting blocks together. Blocks can be, for example:
 * Sources: they provide cursors resulting from touches on the touchable surface, via TUIO, Windows Touch events, etc.
