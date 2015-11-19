@@ -35,8 +35,8 @@ ChainBuilder
 .queue(new TuioSource())
 .queue(new BoundingBoxCursorFilter()
 .queue(new NoChangeCursorFilter())
-.queue(new CursorToComponentDispatcher()
-.queue(new IncludeTouchTargetFilter(myTarget1, myTarget2)
+.queue(new CursorToComponentDispatcher())
+.queue(new IncludeTouchTargetFilter(myTarget1, myTarget2))
 .queue(new TapGestureRecognizer())
 .queue(new MyTapAdapter())
 ````
