@@ -34,7 +34,6 @@ The MultitouchFramework allows to process touch input by connecting blocks toget
 * Website: [http://padrig64.github.com/MultitouchFramework/](http://padrig64.github.com/MultitouchFramework/)
 * Wiki: [https://github.com/padrig64/MultitouchFramework/wiki](https://github.com/padrig64/MultitouchFramework/wiki)
 * Source code: [https://github.com/padrig64/MultitouchFramework/](https://github.com/padrig64/MultitouchFramework/)
-* Maven Central: coming soon...
 
 # License
 
