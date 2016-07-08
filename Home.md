@@ -37,4 +37,4 @@ The MultitouchFramework allows to process touch input by connecting blocks toget
 
 # License
 
-The MultitouchFramework is provided under the [Simplified BSD License (2-clause)](https://raw.github.com/padrig64/MultitouchFramework/master/LICENSE.txt).
+The MultitouchFramework is provided under the [Simplified BSD License (2-clause)](https://raw.githubusercontent.com/padrig64/MultitouchFramework/master/LICENSE.txt).
